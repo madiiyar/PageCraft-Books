@@ -28,4 +28,5 @@ To make sure all 5 JSON files in `data/samples/` and all queries in Step 5 cross
 - **Op 7** (1/s write): Submit new book review
 - **Op 8** (2/s write): Update order fulfillment status
 - **Op 9** (3/s write): Manage customer addresses & wishlist
-- **Op 10** (100/day write): Admin catalog maintenance
+- **Op 10** (100/day write): Admin catalog maintenance (including single/batch additions)
+- **Op 11** (~10/day write): Delete a review, refill cached newest five, and recalculate summary atomically

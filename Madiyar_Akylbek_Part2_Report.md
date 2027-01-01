@@ -1,7 +1,7 @@
 # Assignment 3 — Part 2: Document Data Modeling
 
 **Author:** Madiyar Akylbek
-**Team:** Kamza Asset, Madiyar Akylbek, Amir Kabdimalik
+**Team:** Kamza Asset, Madiyar Akylbek, Amir Kabdilmalik
 **Group:** SE-2532
 **Topic:** #1 — Online Bookstore (PageCraft Books)
 
@@ -37,14 +37,14 @@ separately. Customers can update their profiles
 independently of their reviews.
 
 Decision: Store customerId in each review as a
-reference to the customers collection.
+reference to the customers collection. The recent-review card in books also stores the customer display name. It is a copy of the current display name: if the customer is renamed, refresh affected cached cards; retry failed propagation.
 
 ### 4. Customer — ShippingAddress (1:N)
 
 Shipping addresses are accessed with customer
 profiles during checkout and address management
 (Op 3 and Op 9). They do not require independent
-queries and belong to a single customer.
+queries and belong to a single customer. Saved addresses can be edited without changing historical orders; their lifetime is owned by the customer.
 
 Decision: Embed 1–5 shipping addresses inside
 each customer document.
@@ -64,7 +64,7 @@ with customerId as a reference.
 Order items are normally displayed together with
 the order (Op 3 and Op 4). They do not require a
 separate collection for the current workload and
-belong to a single order.
+belong to a single order. Items are fixed at checkout rather than independently edited when the catalog changes.
 
 Decision: Embed 1–6 order items inside each order.
 
@@ -117,6 +117,30 @@ Used by: Op 3, Op 4, Op 7, Op 9.
 
 Sample document: data/samples/customers.json
 
+```json
+{
+  "_id": { "$oid": "67b000030000000000000301" },
+  "fullName": "Aigerim Nurlan",
+  "email": "aigerim.nurlan@example.com",
+  "loyaltyTier": "silver",
+  "addresses": [
+    {
+      "addressId": { "$oid": "67b000060000000000000601" },
+      "label": "Home",
+      "street": "Example Street 12",
+      "city": "Astana",
+      "postalCode": "010000",
+      "country": "Kazakhstan",
+      "isDefault": true
+    }
+  ],
+  "wishlist": [
+    { "$oid": "67b000020000000000000201" }
+  ],
+  "createdAt": { "$date": "2026-01-15T09:00:00Z" }
+}
+```
+
 | Field | BSON Type | Required | Allowed Values |
 |---|---|---|---|
 | _id | ObjectId | Yes | Unique identifier |
@@ -157,6 +181,59 @@ address is marked as default.
 Used by: Op 3, Op 4, Op 7, Op 8.
 
 Sample document: data/samples/orders.json
+
+```json
+{
+  "_id": { "$oid": "67b000040000000000000401" },
+  "orderNumber": "PC-20260310-0001",
+  "customerId": { "$oid": "67b000030000000000000301" },
+  "items": [
+    {
+      "itemId": { "$oid": "67b000070000000000000701" },
+      "bookId": { "$oid": "67b000020000000000000201" },
+      "titleSnapshot": "Designing Data-Intensive Applications",
+      "isbnSnapshot": "978-1449373320",
+      "quantity": { "$numberInt": "2" },
+      "unitPrice": { "$numberDecimal": "48.99" }
+    }
+  ],
+  "status": "delivered",
+  "statusHistory": [
+    {
+      "status": "pending",
+      "changedAt": { "$date": "2026-03-10T10:00:00Z" }
+    },
+    {
+      "status": "paid",
+      "changedAt": { "$date": "2026-03-10T10:05:00Z" }
+    },
+    {
+      "status": "packed",
+      "changedAt": { "$date": "2026-03-11T08:00:00Z" }
+    },
+    {
+      "status": "shipped",
+      "changedAt": { "$date": "2026-03-12T09:00:00Z" }
+    },
+    {
+      "status": "delivered",
+      "changedAt": { "$date": "2026-03-17T14:00:00Z" }
+    }
+  ],
+  "shippingAddressSnapshot": {
+    "street": "Example Street 12",
+    "city": "Astana",
+    "postalCode": "010000",
+    "country": "Kazakhstan"
+  },
+  "paymentMethod": "card",
+  "currency": "USD",
+  "subtotal": { "$numberDecimal": "97.98" },
+  "shippingFee": { "$numberDecimal": "4.99" },
+  "total": { "$numberDecimal": "102.97" },
+  "createdAt": { "$date": "2026-03-10T10:00:00Z" }
+}
+```
 
 | Field | BSON Type | Required | Allowed Values |
 |---|---|---|---|
@@ -219,9 +296,23 @@ and monetary calculations.
 
 ### 3.5. Reviews Collection
 
-Used by: Op 1, Op 5, Op 7.
+Used by: Op 5, Op 7, Op 11 (Op 1 reads the derived subset in books).
 
 Sample document: data/samples/reviews.json
+
+```json
+{
+  "_id": { "$oid": "67b000050000000000000501" },
+  "bookId": { "$oid": "67b000020000000000000201" },
+  "customerId": { "$oid": "67b000030000000000000301" },
+  "rating": { "$numberInt": "5" },
+  "title": "Essential reference for backend engineers",
+  "body": "The chapters on replication, partitioning, and consensus explain complex trade-offs with rare clarity. Worth reading cover to cover.",
+  "verifiedPurchase": true,
+  "helpfulVotes": { "$numberInt": "0" },
+  "createdAt": { "$date": "2026-03-18T14:22:10Z" }
+}
+```
 
 | Field | BSON Type | Required | Allowed Values |
 |---|---|---|---|
@@ -237,8 +328,8 @@ Sample document: data/samples/reviews.json
 
 #### Planned Indexes
 
-- { _id: 1 } — Op 7: locate an individual review.
-- { bookId: 1, createdAt: -1 } — Op 5:
+- { _id: 1 } — Op 7, Op 11: locate an individual review.
+- { bookId: 1, createdAt: -1, _id: -1 } — Op 5, Op 7, Op 11:
   newest reviews for a book.
 - { bookId: 1, helpfulVotes: -1, createdAt: -1 }
   — Op 5: sort reviews by helpfulness.
@@ -258,6 +349,8 @@ summaries are embedded in each book.
 
 The application verifies a delivered purchase
 before permitting a verified customer review.
-When a review is added, edited or deleted,
+When a review is added or deleted (Op 7 / Op 11),
 the book's ratingSummary and recentReviews
-must be kept consistent.
+are refreshed in the same transaction. For a
+refill, use the remaining reviews sorted by
+createdAt and _id descending.

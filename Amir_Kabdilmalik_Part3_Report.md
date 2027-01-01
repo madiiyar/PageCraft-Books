@@ -60,7 +60,7 @@ Op 1 shows author names with the book in a single read. Op 6 can still retrieve 
 }
 ```
 
-Op 1 reads the cards with the book. Op 5 paginates the full `reviews` collection, which can grow independently. The cache duplicates review fields and adds work to review writes. When a review is deleted (Op 11), query the remaining reviews ordered by `createdAt` and `_id` descending and refill up to five cards. A transaction updates the review and its affected book together. Separate customer references retain the source for the display name.
+Op 1 reads the cards with the book. Op 5 paginates the full `reviews` collection, which can grow independently. The cache duplicates review fields and adds work to review writes. When a review is deleted (Op 11), query the remaining reviews ordered by `createdAt` and `_id` descending and refill up to five cards. A transaction updates the review and its affected book together. Separate customer references preserve identity. When refreshing cards, retrieve their current customer names; if a customer is renamed, refresh affected cached cards and retry failed propagation.
 
 ### 4.3 Computed — Book Rating and Author Book Count
 
@@ -104,7 +104,7 @@ db.books.findOne(
 
 ### Op 2 — Browse and Filter the Catalog
 
-Filter by genre, currency and Decimal128 price. Sort by average rating and use the unique ID to break ties. The first page includes the sample database book at USD 48.99. The query is compatible with the model. Verify the final compound index and the sort behavior with execution statistics during implementation.
+Filter by genre, currency and Decimal128 price. Sort by average rating and use the unique ID to break ties. The first page includes the sample database book at USD 48.99. The query is compatible with the model. The proposed catalog index begins with genre and currency followed by rating and the stable _id tie-breaker; price is filtered as part of the scan. Verify the final compound index and sort behavior with execution statistics during implementation.
 
 
 ```javascript

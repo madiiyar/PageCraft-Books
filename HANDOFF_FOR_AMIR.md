@@ -56,3 +56,6 @@ Checkout must use a transaction in the midterm.
 - Order items: 1–6
 - Quantity per item: 1–20
 - Order status history: maximum 6
+
+## Final A3 reconciliation
+Op 10 includes catalog additions. Op 11 deletes a review and atomically refreshes the book summary and newest-five subset. The consolidated report in docs/a3 is authoritative.
