@@ -11,21 +11,21 @@
 ## Step 1. Evaluate the Application Workload
 
 ### 1.1 System Scenario
-**PageCraft Books** is a mid-sized B2C online bookstore serving individual readers who browse a catalog of print and digital books, read verified customer reviews, and place multi-item orders with tracked delivery. Customers most frequently open book detail pages, filter the catalog by genre, price, or rating, and compare recent reviews before buying. Checkout—creating an order while atomically decrementing inventory—and order history lookups are the highest-value business workflows, because lost orders or oversold stock directly harm revenue and trust. Catalog managers periodically add new releases and update prices or stock, while buyers submit reviews after receiving deliveries.
+**PageCraft Books** is a mid-sized B2C online bookstore serving individual readers who browse a catalog of physical books, read verified customer reviews, and place multi-item orders with tracked delivery. Customers most frequently open book detail pages, filter the catalog by genre, price, or rating, and compare recent reviews before buying. Checkout—creating an order while atomically decrementing inventory—and order history lookups are the highest-value business workflows, because lost orders or oversold stock directly harm revenue and trust. Catalog managers periodically add new releases and update prices or stock, while buyers submit reviews after receiving deliveries.
 
 ### 1.2 Reasoned Data Size Estimates
-Estimates are derived from a 20,000-title catalog across ~15 genres, 80,000 registered accounts over 2 years, and 30–60% projected annual growth. Total raw data grows from **~615 MB today** to **~1.3 GB after 1 year**, fitting comfortably in RAM on a single MongoDB replica set.
+These planning estimates use a 20,000-title catalog and 80,000 existing accounts. The five collections total approximately 615 MB today and 1.28 GB after one year in raw document data, before indexes and storage overhead.
 
 | Entity | Today | After 1 Year | Avg Doc Size | Reasoning Behind Estimate |
 |---|---:|---:|---:|---|
-| **Authors** | 4,000 | 5,200 | ~1.2 KB | 20,000 books averaging ~5 titles/author (+100 new authors/month, ~30% growth). Stores bio (~400 B), genres, website, and precomputed `bookCount`. |
+| **Authors** | 4,000 | 5,200 | ~1.2 KB | About 20,000 author-book links under a one-author-per-book planning approximation (+100 net new authors/month, ~30% growth). Stores bio (~400 B), genres, website, and precomputed `bookCount`. |
 | **Books** | 20,000 | 26,000 | ~3.5 KB | ~15 genres averaging ~1,330 titles each; +500 new releases/month. Includes description (~800 B), embedded author summary (~250 B), rating stats, and 5 recent reviews (~2 KB). |
 | **Customers** | 80,000 | 130,000 | ~1.5 KB | Accumulated over 2 years; ~4,200 sign-ups/month. Includes profile, 1–5 embedded shipping addresses (~600 B), and capped wishlist of up to 50 book IDs (~600 B). |
-| **Orders** *(unbounded)* | 180,000 | 420,000 | ~1.8 KB | 80k customers averaging ~2.25 lifetime orders today; +20,000 orders/month (~667/day avg, 3–4× holiday spikes). Avg 2.4 embedded items (1–6), address snapshot, 4–6 status events. |
-| **Reviews** *(unbounded)* | 120,000 | 290,000 | ~0.8 KB | ~25–30% of ordered items yield a review (~14,000/month in Year 1). Heavily skewed: bestsellers reach 500–2,000+ reviews; niche titles have 0–3. Flat ~400 B body + metadata. |
+| **Orders** *(unbounded)* | 180,000 | 420,000 | ~1.8 KB | 80k customers averaging ~2.25 lifetime orders today; +20,000 orders/month (~667/day avg, 3–4× holiday spikes). Includes about 2.4 embedded items (1–6), an address snapshot and status events. |
+| **Reviews** *(unbounded)* | 120,000 | 290,000 | ~0.8 KB | ~30% of 240,000 new orders × 2.4 items yield a review (~14,000/month in Year 1). Heavily skewed: bestsellers reach 500–2,000+ reviews; niche titles have 0–3. Flat ~400 B body + metadata. |
 
 ### 1.3 Ranked Application Operations (Workload Matrix)
-Our storefront is strongly **read-heavy (~100:1)**, dominated by book views and catalog browsing, paired with low-volume but mission-critical transactional writes. Operations are strictly ranked from #1 (highest priority) to #10 (lowest):
+Book views and catalog browsing lead the estimated workload. Operations are ranked from #1 (highest priority) to #11 (lowest).
 
 | # | Operation | Type | Frequency | Requirement (Latency / Durability) |
 |---:|---|---|---|---|
@@ -40,7 +40,16 @@ Our storefront is strongly **read-heavy (~100:1)**, dominated by book views and 
 | **9** | **Manage customer addresses & wishlist** (add/edit address or toggle saved book IDs) | `write` | **3/s peak** (~1,500/day) | **< 150 ms**, durable; atomic single-document update |
 | **10** | **Admin catalog maintenance** (update book price, replenish stock, or fix author name/bio) | `write` | **100/day** (rare batch) | **Durable**; async propagation to copies (< 5 s) acceptable |
 
-> **Workload Takeaway:** Operations #1 (180/s) and #2 (120/s) account for >75% of peak database traffic. Downstream modeling decisions prioritize making Op 1 and Op 2 single-collection, index-backed reads without runtime `$lookup` joins, while keeping Op 3 strictly atomic and durable.
+| **11** | **Delete a review** after an authorized author or moderator request (Midterm) | `write` | ~10/day (planning estimate) | Durable, atomic across reviews and books. Refill the newest five from remaining reviews and recalculate the rating summary. |
+
+Operations #1 and #2 drive the read design. Checkout (#3) and review deletion (#11) require consistent multi-document writes.
+
+| Embedded entity | Today | After 1 year | Approx. BSON size per object | Basis |
+|---|---:|---:|---:|---|
+| ShippingAddress | ~160,000 saved | ~260,000 saved | ~150 B saved, ~100 B order snapshot | Assume two saved addresses per customer. The sample saved address is 150 B and the four-field order snapshot is 99 B. Orders add one snapshot each. |
+| OrderItem | ~432,000 | ~1,008,000 | ~175 B | 2.4 items per order. The sample item is 176 B with two ObjectIds, two snapshot strings, an Int32 quantity and Decimal128 price. |
+
+These embedded volumes already contribute to the customer and order document estimates.
 
 ---
 
@@ -67,10 +76,10 @@ Diagram files: `docs/a3/erd.png`, `docs/a3/erd.svg`, and editable `docs/a3/erd.d
 
 ## Step 3 (Part 1). Finalize Core Catalog Collections (`books` & `authors`)
 
-Sample JSON documents use **MongoDB Extended JSON v2** (strictly valid RFC 8259 JSON preserving exact BSON types for `mongoimport`).
+Sample JSON documents use **MongoDB Extended JSON v2** (strictly valid RFC 8259 JSON with explicit wrappers for dates, ObjectIds and Decimal128 prices. The catalog files use relaxed JSON numbers. The Midterm loader should explicitly cast Int32 fields and the Double average before applying strict validators).
 
 ### 3.1 `books` Collection
-- **Used by Step 1 Operations:** Op 1, Op 2, Op 3, Op 6, Op 7, Op 10 (~20k → 26k docs)
+- **Used by Step 1 Operations:** Op 1, Op 2, Op 3, Op 6, Op 7, Op 10, Op 11 (~20k → 26k docs)
 - **Sample file:** `data/samples/books.json`
 
 | Field | BSON Type | Required | Allowed Values / Range |
@@ -80,7 +89,7 @@ Sample JSON documents use **MongoDB Extended JSON v2** (strictly valid RFC 8259 
 | `title` | String | Yes | 1–200 chars |
 | `description` | String | Yes | 10–3,000 chars |
 | `genres[]` | Array\<String\> | Yes | 1–5 controlled genre tags |
-| `format` | String | Yes | `paperback \| hardcover \| ebook` |
+| `format` | String | Yes | `paperback \| hardcover` |
 | `language` | String | Yes | ISO 639-1 code (e.g. `en`) |
 | `price` | Decimal128 | Yes | `> 0.00` |
 | `currency` | String | Yes | ISO 4217 code (e.g. `USD`) |
@@ -89,9 +98,13 @@ Sample JSON documents use **MongoDB Extended JSON v2** (strictly valid RFC 8259 
 | `publisher` | String | Yes | 1–120 chars |
 | `publishedDate` | Date | Yes | Valid UTC date |
 | `authors[]` | Array\<Object\> | Yes | 1–4 items: `{ authorId: ObjectId, fullName: String }` |
-| `ratingSummary` | Object | Yes | `{ avg: 0..5, count >= 0, sum >= 0 }` |
-| `recentReviews[]` | Array\<Object\> | No | **Max 5** newest review cards (`reviewId, customerId, customerName, rating, title, body, verifiedPurchase, createdAt`) |
+| `ratingSummary` | Object | Yes | `Required: avg Double (0–5), count Int32 (≥0), sum Int32 (≥0). With no reviews, all three are zero.` |
+| `recentReviews[]` | Array\<Object\> | No | 0–5 newest review cards. Types detailed below. |
 | `createdAt`, `updatedAt` | Date | Yes | UTC timestamps |
+
+Every recent review card requires `reviewId` and `customerId` (ObjectId), `customerName` (String, 2–120 chars), `rating` (Int32, 1–5), `title` (String, 1–120 chars), `body` (String, 10–2,000 chars), `verifiedPurchase` (Boolean), and `createdAt` (Date).
+
+For the current scope, checkout ships physical books and always requires a shipping address and stock decrement. An ebook edition would need a separate digital fulfillment workflow before it can be sold.
 
 - **Planned Indexes (tied to Step 1):**
   - `{ _id: 1 }` (default) → **Op 1** (detail page), **Op 3** (stock decrement), **Op 7**, **Op 10**
@@ -99,7 +112,7 @@ Sample JSON documents use **MongoDB Extended JSON v2** (strictly valid RFC 8259 
   - `{ genres: 1, "ratingSummary.avg": -1, price: 1 }` → **Op 2** (genre/price filter + rating sort)
   - `{ genres: 1, publishedDate: -1 }` → **Op 2** (genre filter + newest releases sort)
   - `{ "authors.authorId": 1, publishedDate: -1 }` → **Op 6** (all books by author)
-- **Growth Check (`books`):** `authors[]` (1–4) and `genres[]` (1–5) are small and naturally bounded. The only growing array is `recentReviews[]`, which is strictly capped at **5 elements** on every write via `$push: { recentReviews: { $each: [r], $sort: { createdAt: -1 }, $slice: 5 } }`; full review history lives in `reviews`. Maximum document size stays **< 10 KB** (0.06% of the 16 MB BSON limit).
+- **Growth Check (`books`):** `authors[]` (1–4) and `genres[]` (1–5) are small and naturally bounded. The only growing array is `recentReviews[]`, which is strictly capped at **5 elements** on every write via `$push: { recentReviews: { $each: [r], $sort: { createdAt: -1 }, $slice: 5 } }`; full review history lives in `reviews`. String lengths and array caps keep documents comfortably within the 16 MB BSON limit. On deletion (#11), refill the newest-five subset from the remaining reviews.
 
 ### 3.2 `authors` Collection
 - **Used by Step 1 Operations:** Op 6, Op 10 (~4k → 5.2k docs)
@@ -120,4 +133,41 @@ Sample JSON documents use **MongoDB Extended JSON v2** (strictly valid RFC 8259 
 - **Planned Indexes (tied to Step 1):**
   - `{ _id: 1 }` (default) → **Op 6** (author profile), **Op 10** (bio update)
   - `{ fullName: 1 }` → **Op 2 / Op 6** (author name search & autocomplete)
-- **Growth Check (`authors`):** Contains no unbounded arrays—books are NOT embedded inside `authors`, and `genres[]` is capped at 8 tags. Document size stays consistently **< 3 KB**, far below 16 MB.
+- **Growth Check (`authors`):** Contains no unbounded arrays—books are NOT embedded inside `authors`, and `genres[]` is capped at 8 tags. The bounded fields keep documents well below the 16 MB limit.
+
+### Catalog sample values
+
+The corrected book has one review, with an average of 5.0, count of 1 and sum of 5. The corrected author has one linked book, so its bookCount is 1. The following examples summarize the corrected samples.
+
+**books** (excerpt)
+
+```json
+{
+  "_id": {
+    "$oid": "67b000020000000000000201"
+  },
+  "title": "Designing Data-Intensive Applications",
+  "format": "paperback",
+  "price": {
+    "$numberDecimal": "48.99"
+  },
+  "ratingSummary": {
+    "avg": 5.0,
+    "count": 1,
+    "sum": 5
+  }
+}
+```
+
+**authors** (excerpt)
+
+```json
+{
+  "_id": {
+    "$oid": "67b000010000000000000101"
+  },
+  "fullName": "Martin Kleppmann",
+  "bookCount": 1
+}
+```
+
