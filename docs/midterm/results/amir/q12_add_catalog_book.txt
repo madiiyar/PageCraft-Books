@@ -1,0 +1,14 @@
+{
+  "inserted": [
+    {
+      "_id": {
+        "$oid": "6b37d10ce2d1e5484589b03d"
+      },
+      "isbn": "979-9999999907",
+      "title": "Practical Document Modeling"
+    }
+  ],
+  "authorBookCount": {
+    "$numberInt": "8"
+  }
+}

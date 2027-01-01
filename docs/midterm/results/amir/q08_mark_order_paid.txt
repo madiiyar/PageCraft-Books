@@ -1,0 +1,25 @@
+{
+  "_id": {
+    "$oid": "6b37d100583777765e89b03d"
+  },
+  "orderNumber": "PC-6B37D100583777765E89B03D",
+  "status": "paid",
+  "statusHistory": [
+    {
+      "status": "pending",
+      "changedAt": {
+        "$date": {
+          "$numberLong": "1798820096726"
+        }
+      }
+    },
+    {
+      "status": "paid",
+      "changedAt": {
+        "$date": {
+          "$numberLong": "1798820103786"
+        }
+      }
+    }
+  ]
+}

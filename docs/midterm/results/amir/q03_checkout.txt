@@ -1,0 +1,34 @@
+{
+  _id: ObjectId('6b37d100583777765e89b03d'),
+  orderNumber: 'PC-6B37D100583777765E89B03D',
+  customerId: ObjectId('67b000030000000000000301'),
+  items: [
+    {
+      itemId: ObjectId('6b37d100583777765e89b03e'),
+      bookId: ObjectId('67b000020000000000000201'),
+      titleSnapshot: 'Designing Data-Intensive Applications',
+      isbnSnapshot: '978-1449373320',
+      quantity: 2,
+      unitPrice: Decimal128('48.99')
+    }
+  ],
+  status: 'pending',
+  statusHistory: [
+    {
+      status: 'pending',
+      changedAt: ISODate('2027-01-01T16:14:56.726Z')
+    }
+  ],
+  shippingAddressSnapshot: {
+    street: 'Example Street 12',
+    city: 'Astana',
+    postalCode: '010000',
+    country: 'Kazakhstan'
+  },
+  paymentMethod: 'card',
+  currency: 'USD',
+  subtotal: Decimal128('97.98'),
+  shippingFee: Decimal128('4.99'),
+  total: Decimal128('102.97'),
+  createdAt: ISODate('2027-01-01T16:14:56.726Z')
+}

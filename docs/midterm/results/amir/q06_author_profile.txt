@@ -1,0 +1,69 @@
+[
+  {
+    "_id": {
+      "$oid": "67b000010000000000000101"
+    },
+    "fullName": "Martin Kleppmann",
+    "bio": "Researcher in distributed systems and local-first software at TU Munich, formerly a software engineer at LinkedIn and co-founder of Rapportive.",
+    "bookCount": {
+      "$numberInt": "7"
+    },
+    "bibliography": [
+      {
+        "_id": {
+          "$oid": "67b00002000000000000038a"
+        },
+        "title": "Foundations of Microservice Reliability",
+        "publishedDate": {
+          "$date": {
+            "$numberLong": "1583609165413"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "67b000020000000000000201"
+        },
+        "title": "Designing Data-Intensive Applications",
+        "publishedDate": {
+          "$date": {
+            "$numberLong": "1489622400000"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "67b00002000000000000032a"
+        },
+        "title": "Designing Voices from the Observatory",
+        "publishedDate": {
+          "$date": {
+            "$numberLong": "1452046130519"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "67b000020000000000000299"
+        },
+        "title": "Designing Developer Tooling",
+        "publishedDate": {
+          "$date": {
+            "$numberLong": "1389401472853"
+          }
+        }
+      },
+      {
+        "_id": {
+          "$oid": "67b000020000000000000285"
+        },
+        "title": "Beyond API Design, 4th Ed.",
+        "publishedDate": {
+          "$date": {
+            "$numberLong": "1312088666060"
+          }
+        }
+      }
+    ]
+  }
+]

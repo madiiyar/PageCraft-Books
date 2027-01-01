@@ -1,0 +1,18 @@
+{
+  "_id": {
+    "$oid": "67b000030000000000000301"
+  },
+  "addresses": [
+    {
+      "addressId": {
+        "$oid": "67b000060000000000000601"
+      },
+      "label": "Home",
+      "street": "Example Street 24",
+      "city": "Astana",
+      "postalCode": "010000",
+      "country": "Kazakhstan",
+      "isDefault": true
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "_id": {
+    "$oid": "67b000020000000000000201"
+  },
+  "isbn": "978-1449373320",
+  "title": "Designing Data-Intensive Applications",
+  "description": "A comprehensive guide to the fundamental principles behind reliable, scalable, and maintainable data systems, covering storage engines, replication, partitioning, transactions, and stream processing.",
+  "genres": [
+    "Distributed Systems",
+    "Databases",
+    "Software Engineering"
+  ],
+  "format": "paperback",
+  "price": {
+    "$numberDecimal": "48.99"
+  },
+  "currency": "USD",
+  "stockQty": {
+    "$numberInt": "142"
+  },
+  "authors": [
+    {
+      "authorId": {
+        "$oid": "67b000010000000000000101"
+      },
+      "fullName": "Martin Kleppmann"
+    }
+  ],
+  "ratingSummary": {
+    "avg": {
+      "$numberDouble": "4.07"
+    },
+    "count": {
+      "$numberInt": "15"
+    },
+    "sum": {
+      "$numberInt": "61"
+    }
+  },
+  "recentReviews": [
+    {
+      "reviewId": {
+        "$oid": "67b000050000000000000501"
+      },
+      "customerId": {
+        "$oid": "67b000030000000000000301"
+      },
+      "customerName": "Aigerim Nurlan",
+      "rating": {
+        "$numberInt": "5"
+      },
+      "title": "Essential reference for backend engineers",
+      "body": "The chapters on replication, partitioning, and consensus explain complex trade-offs with rare clarity. Worth reading cover to cover.",
+      "verifiedPurchase": true,
+      "createdAt": {
+        "$date": {
+          "$numberLong": "1773843730000"
+        }
+      }
+    },
+    {
+      "reviewId": {
+        "$oid": "67b0000500000000000008a9"
+      },
+      "customerId": {
+        "$oid": "67b0000300000000000003a6"
+      },
+      "customerName": "Nurlan Bekturov",
+      "rating": {
+        "$numberInt": "1"
+      },
+      "title": "Not the right fit for me",
+      "body": "The pacing felt disjointed and several explanations lacked the detail promised in the description.",
+      "verifiedPurchase": true,
+      "createdAt": {
+        "$date": {
+          "$numberLong": "1772414819384"
+        }
+      }
+    },
+    {
+      "reviewId": {
+        "$oid": "67b00005000000000000069b"
+      },
+      "customerId": {
+        "$oid": "67b000030000000000000477"
+      },
+      "customerName": "Alina Kowalski",
+      "rating": {
+        "$numberInt": "5"
+      },
+      "title": "Exceeded my expectations",
+      "body": "Clear writing style, thoughtful progression from fundamentals to advanced topics, and very high print quality.",
+      "verifiedPurchase": true,
+      "createdAt": {
+        "$date": {
+          "$numberLong": "1772315309222"
+        }
+      }
+    },
+    {
+      "reviewId": {
+        "$oid": "67b000050000000000000ad0"
+      },
+      "customerId": {
+        "$oid": "67b0000300000000000005e9"
+      },
+      "customerName": "Amir Mitchell",
+      "rating": {
+        "$numberInt": "4"
+      },
+      "title": "Very solid and informative",
+      "body": "Great coverage of the core material with useful worked examples. A couple of middle chapters move quickly, but overall very rewarding.",
+      "verifiedPurchase": false,
+      "createdAt": {
+        "$date": {
+          "$numberLong": "1768768842911"
+        }
+      }
+    },
+    {
+      "reviewId": {
+        "$oid": "67b000050000000000000a8e"
+      },
+      "customerId": {
+        "$oid": "67b0000300000000000006ce"
+      },
+      "customerName": "Liam Weber",
+      "rating": {
+        "$numberInt": "5"
+      },
+      "title": "Worth every page",
+      "body": "Well-structured chapters, realistic case studies, and zero fluff. I have already recommended it to my entire team.",
+      "verifiedPurchase": true,
+      "createdAt": {
+        "$date": {
+          "$numberLong": "1766960358652"
+        }
+      }
+    }
+  ]
+}

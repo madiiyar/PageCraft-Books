@@ -1,0 +1,55 @@
+{
+  "review": {
+    "_id": {
+      "$oid": "67b00005ffffffffffffff01"
+    },
+    "customerId": {
+      "$oid": "67b00003000000000000035a"
+    },
+    "bookId": {
+      "$oid": "67b00002000000000000020f"
+    },
+    "verifiedPurchase": true,
+    "rating": {
+      "$numberInt": "4"
+    },
+    "helpfulVotes": {
+      "$numberInt": "0"
+    },
+    "title": "Useful addition to my bookshelf",
+    "body": "The examples were clear and helped me put the ideas into practice.",
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798820102625"
+      }
+    }
+  },
+  "ratingSummary": {
+    "avg": {
+      "$numberDouble": "3.9"
+    },
+    "count": {
+      "$numberInt": "20"
+    },
+    "sum": {
+      "$numberInt": "78"
+    }
+  },
+  "recentReviewIds": [
+    {
+      "$oid": "67b00005ffffffffffffff01"
+    },
+    {
+      "$oid": "67b00005000000000000081d"
+    },
+    {
+      "$oid": "67b0000500000000000008c8"
+    },
+    {
+      "$oid": "67b000050000000000000653"
+    },
+    {
+      "$oid": "67b000050000000000000596"
+    }
+  ]
+}

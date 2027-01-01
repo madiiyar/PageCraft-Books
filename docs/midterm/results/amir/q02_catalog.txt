@@ -1,0 +1,77 @@
+[
+  {
+    "_id": {
+      "$oid": "67b000020000000000000253"
+    },
+    "title": "Principles of Microservice Reliability",
+    "format": "paperback",
+    "price": {
+      "$numberDecimal": "41.99"
+    },
+    "ratingSummary": {
+      "avg": {
+        "$numberInt": "5"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "67b000020000000000000267"
+    },
+    "title": "Introduction to Maintainable Backends",
+    "format": "hardcover",
+    "price": {
+      "$numberDecimal": "41.50"
+    },
+    "ratingSummary": {
+      "avg": {
+        "$numberInt": "5"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "67b00002000000000000026c"
+    },
+    "title": "Inside Maintainable Backends",
+    "format": "paperback",
+    "price": {
+      "$numberDecimal": "29.00"
+    },
+    "ratingSummary": {
+      "avg": {
+        "$numberInt": "5"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "67b000020000000000000283"
+    },
+    "title": "Hands-On Maintainable Backends",
+    "format": "hardcover",
+    "price": {
+      "$numberDecimal": "39.95"
+    },
+    "ratingSummary": {
+      "avg": {
+        "$numberInt": "5"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "67b00002000000000000028f"
+    },
+    "title": "Beyond Clean Architecture",
+    "format": "paperback",
+    "price": {
+      "$numberDecimal": "58.49"
+    },
+    "ratingSummary": {
+      "avg": {
+        "$numberInt": "5"
+      }
+    }
+  }
+]

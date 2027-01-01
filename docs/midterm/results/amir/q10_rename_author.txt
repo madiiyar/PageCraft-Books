@@ -1,0 +1,12 @@
+{
+  "authorId": {
+    "$oid": "67b000010000000000000101"
+  },
+  "fullName": "Martin J. Kleppmann",
+  "matchedBooks": {
+    "$numberInt": "7"
+  },
+  "changedBooks": {
+    "$numberInt": "7"
+  }
+}
