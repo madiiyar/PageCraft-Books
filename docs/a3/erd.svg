@@ -1,0 +1,213 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 755" width="1140" height="755" font-family="Segoe UI, Arial, Helvetica, sans-serif">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+    <style>
+      .bg { fill: #ffffff; }
+      .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+      .subtitle { font-size: 12px; fill: #475569; }
+      .box { fill: #ffffff; stroke: #1e293b; stroke-width: 1.6; rx: 6; ry: 6; filter: url(#shadow); }
+      .hdr { fill: #1e3a5f; }
+      .hdr-weak { fill: #334155; }
+      .hdr-text { font-size: 14px; font-weight: 700; fill: #ffffff; text-anchor: middle; }
+      .attr { font-size: 12px; fill: #1e293b; }
+      .pk { font-weight: 700; fill: #0f172a; }
+      .rel-line { stroke: #334155; stroke-width: 1.8; fill: none; }
+      .rel-dash { stroke: #0284c7; stroke-width: 1.8; stroke-dasharray: 6,4; fill: none; }
+      .card-bg { fill: #f1f5f9; stroke: #cbd5e1; stroke-width: 1; rx: 4; }
+      .card-text { font-size: 11px; font-weight: 700; fill: #0f172a; text-anchor: middle; }
+      .card-sub { font-size: 10.5px; fill: #475569; text-anchor: middle; }
+      .rel-label { font-size: 11.5px; font-weight: 600; fill: #1e3a5f; text-anchor: middle; }
+      .rel-label-blue { font-size: 11.5px; font-weight: 600; fill: #0369a1; text-anchor: middle; }
+      .legend-box { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 1.2; rx: 6; }
+      .legend-title { font-size: 12px; font-weight: 700; fill: #0f172a; }
+      .legend-text { font-size: 11px; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect width="1140" height="755" class="bg"/>
+
+  <!-- Diagram Header -->
+  <text x="570" y="26" class="title" text-anchor="middle">Conceptual Entity–Relationship Diagram (ERD) — PageCraft Online Bookstore</text>
+
+  <!-- ==================== RELATIONSHIPS (under boxes) ==================== -->
+
+  <!-- 1. Author — Book (M:N) -->
+  <line x1="270" y1="145" x2="415" y2="145" class="rel-line"/>
+  <rect x="280" y="114" width="54" height="22" class="card-bg"/>
+  <text x="307" y="129" class="card-text">1–4</text>
+  <rect x="352" y="114" width="54" height="22" class="card-bg"/>
+  <text x="379" y="129" class="card-text">1–40</text>
+  <text x="342" y="164" class="rel-label">writes (M:N)</text>
+  <text x="342" y="178" class="card-sub">avg 5 books / author</text>
+
+  <!-- 2. Book — Review (1:N) -->
+  <line x1="685" y1="145" x2="845" y2="145" class="rel-line"/>
+  <rect x="695" y="114" width="34" height="22" class="card-bg"/>
+  <text x="712" y="129" class="card-text">1</text>
+  <rect x="765" y="114" width="70" height="22" class="card-bg"/>
+  <text x="800" y="129" class="card-text">0–2,000+</text>
+  <text x="765" y="164" class="rel-label">receives (1:N)</text>
+  <text x="765" y="178" class="card-sub">unbounded (avg 6)</text>
+
+  <!-- 3. Customer — Review (1:N) -->
+  <line x1="972" y1="240" x2="972" y2="355" class="rel-line"/>
+  <rect x="982" y="250" width="66" height="22" class="card-bg"/>
+  <text x="1015" y="265" class="card-text">0–200+</text>
+  <rect x="982" y="324" width="32" height="22" class="card-bg"/>
+  <text x="998" y="339" class="card-text">1</text>
+  <text x="915" y="295" class="rel-label">authors</text>
+  <text x="915" y="310" class="card-sub">(1:N)</text>
+
+  <!-- 4. Customer — ShippingAddress (1:N) -->
+  <line x1="972" y1="510" x2="972" y2="585" class="rel-line"/>
+  <rect x="982" y="518" width="32" height="22" class="card-bg"/>
+  <text x="998" y="533" class="card-text">1</text>
+  <rect x="982" y="555" width="44" height="22" class="card-bg"/>
+  <text x="1004" y="570" class="card-text">1–5</text>
+  <text x="912" y="545" class="rel-label">saves (1:N)</text>
+  <text x="912" y="560" class="card-sub">bounded</text>
+
+  <!-- 5. Customer — Order (1:N) -->
+  <line x1="685" y1="455" x2="845" y2="455" class="rel-line"/>
+  <rect x="695" y="424" width="66" height="22" class="card-bg"/>
+  <text x="728" y="439" class="card-text">0–100+</text>
+  <rect x="802" y="424" width="32" height="22" class="card-bg"/>
+  <text x="818" y="439" class="card-text">1</text>
+  <text x="765" y="474" class="rel-label">places (1:N)</text>
+  <text x="765" y="488" class="card-sub">unbounded</text>
+
+  <!-- 6. Order — OrderItem (1:N) -->
+  <line x1="270" y1="478" x2="415" y2="478" class="rel-line"/>
+  <rect x="280" y="447" width="44" height="22" class="card-bg"/>
+  <text x="302" y="462" class="card-text">1–6</text>
+  <rect x="372" y="447" width="32" height="22" class="card-bg"/>
+  <text x="388" y="462" class="card-text">1</text>
+  <text x="342" y="497" class="rel-label">contains (1:N)</text>
+  <text x="342" y="511" class="card-sub">bounded (avg 2.4)</text>
+
+  <!-- 7. Book — OrderItem (1:N) -->
+  <polyline points="485,260 485,318 152,318 152,400" class="rel-line"/>
+  <rect x="444" y="268" width="32" height="22" class="card-bg"/>
+  <text x="460" y="283" class="card-text">1</text>
+  <rect x="160" y="365" width="76" height="22" class="card-bg"/>
+  <text x="198" y="380" class="card-text">0–50,000+</text>
+  <text x="315" y="309" class="rel-label">purchased as (1:N)</text>
+  <text x="315" y="335" class="card-sub">resolves Order–Book M:N</text>
+
+  <!-- 8. Customer — Book [Wishlist] (M:N) -->
+  <polyline points="615,260 615,318 790,318 790,395 845,395" class="rel-dash"/>
+  <rect x="623" y="268" width="54" height="22" class="card-bg"/>
+  <text x="650" y="283" class="card-text">0–50</text>
+  <rect x="702" y="366" width="78" height="22" class="card-bg"/>
+  <text x="741" y="381" class="card-text">0–30,000+</text>
+  <text x="712" y="309" class="rel-label-blue">wishlists (M:N)</text>
+
+  <!-- ==================== ENTITY BOXES ==================== -->
+
+  <!-- Author -->
+  <g transform="translate(35, 58)">
+    <rect width="235" height="176" class="box"/>
+    <path d="M 0 6 Q 0 0 6 0 L 229 0 Q 235 0 235 6 L 235 32 L 0 32 Z" class="hdr"/>
+    <text x="117" y="21" class="hdr-text">Author</text>
+    <text x="14" y="54" class="attr pk">PK  author_id</text>
+    <text x="14" y="74" class="attr">full_name</text>
+    <text x="14" y="94" class="attr">bio</text>
+    <text x="14" y="114" class="attr">country, birth_year</text>
+    <text x="14" y="134" class="attr">genres</text>
+    <text x="14" y="154" class="attr">website, created_at</text>
+  </g>
+
+  <!-- Book -->
+  <g transform="translate(415, 42)">
+    <rect width="270" height="218" class="box"/>
+    <path d="M 0 6 Q 0 0 6 0 L 264 0 Q 270 0 270 6 L 270 32 L 0 32 Z" class="hdr"/>
+    <text x="135" y="21" class="hdr-text">Book</text>
+    <text x="14" y="54" class="attr pk">PK  book_id</text>
+    <text x="14" y="74" class="attr">isbn (unique), title</text>
+    <text x="14" y="94" class="attr">description, genres</text>
+    <text x="14" y="114" class="attr">format, language, pages</text>
+    <text x="14" y="134" class="attr">price, currency</text>
+    <text x="14" y="154" class="attr">stock_qty</text>
+    <text x="14" y="174" class="attr">publisher, published_date</text>
+    <text x="14" y="194" class="attr">created_at, updated_at</text>
+  </g>
+
+  <!-- Review -->
+  <g transform="translate(845, 50)">
+    <rect width="255" height="190" class="box"/>
+    <path d="M 0 6 Q 0 0 6 0 L 249 0 Q 255 0 255 6 L 255 32 L 0 32 Z" class="hdr"/>
+    <text x="127" y="21" class="hdr-text">Review</text>
+    <text x="14" y="54" class="attr pk">PK  review_id</text>
+    <text x="14" y="74" class="attr">rating (1–5)</text>
+    <text x="14" y="94" class="attr">title</text>
+    <text x="14" y="114" class="attr">body</text>
+    <text x="14" y="134" class="attr">verified_purchase</text>
+    <text x="14" y="154" class="attr">helpful_votes</text>
+    <text x="14" y="174" class="attr">created_at</text>
+  </g>
+
+  <!-- OrderItem -->
+  <g transform="translate(35, 400)">
+    <rect width="235" height="154" class="box"/>
+    <path d="M 0 6 Q 0 0 6 0 L 229 0 Q 235 0 235 6 L 235 32 L 0 32 Z" class="hdr-weak"/>
+    <text x="117" y="21" class="hdr-text">OrderItem</text>
+    <text x="14" y="54" class="attr pk">PK  order_item_id</text>
+    <text x="14" y="74" class="attr">quantity (1–20)</text>
+    <text x="14" y="94" class="attr">unit_price (at purchase)</text>
+    <text x="14" y="114" class="attr">title_snapshot</text>
+    <text x="14" y="134" class="attr">isbn_snapshot</text>
+  </g>
+
+  <!-- Order -->
+  <g transform="translate(415, 382)">
+    <rect width="270" height="196" class="box"/>
+    <path d="M 0 6 Q 0 0 6 0 L 264 0 Q 270 0 270 6 L 270 32 L 0 32 Z" class="hdr"/>
+    <text x="135" y="21" class="hdr-text">Order</text>
+    <text x="14" y="54" class="attr pk">PK  order_id</text>
+    <text x="14" y="74" class="attr">order_number (unique)</text>
+    <text x="14" y="94" class="attr">status, status_history</text>
+    <text x="14" y="114" class="attr">shipping_address_snapshot</text>
+    <text x="14" y="134" class="attr">payment_method, currency</text>
+    <text x="14" y="154" class="attr">subtotal, shipping_fee, total</text>
+    <text x="14" y="174" class="attr">created_at</text>
+  </g>
+
+  <!-- Customer -->
+  <g transform="translate(845, 355)">
+    <rect width="255" height="155" class="box"/>
+    <path d="M 0 6 Q 0 0 6 0 L 249 0 Q 255 0 255 6 L 255 32 L 0 32 Z" class="hdr"/>
+    <text x="127" y="21" class="hdr-text">Customer</text>
+    <text x="14" y="54" class="attr pk">PK  customer_id</text>
+    <text x="14" y="74" class="attr">full_name</text>
+    <text x="14" y="94" class="attr">email (unique), phone</text>
+    <text x="14" y="114" class="attr">loyalty_tier</text>
+    <text x="14" y="134" class="attr">created_at</text>
+  </g>
+
+  <!-- ShippingAddress -->
+  <g transform="translate(845, 585)">
+    <rect width="255" height="145" class="box"/>
+    <path d="M 0 6 Q 0 0 6 0 L 249 0 Q 255 0 255 6 L 255 32 L 0 32 Z" class="hdr-weak"/>
+    <text x="127" y="21" class="hdr-text">ShippingAddress</text>
+    <text x="14" y="54" class="attr pk">PK  address_id</text>
+    <text x="14" y="74" class="attr">label (Home / Office)</text>
+    <text x="14" y="94" class="attr">street, city, postal_code</text>
+    <text x="14" y="114" class="attr">country, is_default</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(35, 610)">
+    <rect width="650" height="120" class="legend-box"/>
+    <text x="16" y="24" class="legend-title">Legend &amp; Cardinality Notes (Database-Independent Conceptual Model)</text>
+    <rect x="16" y="38" width="16" height="12" rx="2" fill="#1e3a5f"/>
+    <text x="40" y="48" class="legend-text">Core domain entity (5 main entities from Topic #1: Author, Book, Customer, Order, Review)</text>
+    <rect x="16" y="60" width="16" height="12" rx="2" fill="#334155"/>
+    <text x="40" y="70" class="legend-text">Dependent / associative conceptual entity (OrderItem, ShippingAddress — candidates for embedding in CRD)</text>
+    <line x1="16" y1="88" x2="38" y2="88" class="rel-line"/>
+    <text x="46" y="92" class="legend-text">Primary domain relationship with numeric min–max cardinality near each entity end</text>
+    <line x1="16" y1="106" x2="38" y2="106" class="rel-dash"/>
+    <text x="46" y="110" class="legend-text">Wishlist M:N relationship (0–50 books per customer; 0–30,000+ customers per popular book)</text>
+  </g>
+</svg>

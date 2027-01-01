@@ -1,0 +1,50 @@
+{
+  "_id": { "$oid": "67b000040000000000000401" },
+  "orderNumber": "PC-20260310-0001",
+  "customerId": { "$oid": "67b000030000000000000301" },
+  "items": [
+    {
+      "itemId": { "$oid": "67b000070000000000000701" },
+      "bookId": { "$oid": "67b000020000000000000201" },
+      "titleSnapshot": "Designing Data-Intensive Applications",
+      "isbnSnapshot": "978-1449373320",
+      "quantity": { "$numberInt": "2" },
+      "unitPrice": { "$numberDecimal": "48.99" }
+    }
+  ],
+  "status": "delivered",
+  "statusHistory": [
+    {
+      "status": "pending",
+      "changedAt": { "$date": "2026-03-10T10:00:00Z" }
+    },
+    {
+      "status": "paid",
+      "changedAt": { "$date": "2026-03-10T10:05:00Z" }
+    },
+    {
+      "status": "packed",
+      "changedAt": { "$date": "2026-03-11T08:00:00Z" }
+    },
+    {
+      "status": "shipped",
+      "changedAt": { "$date": "2026-03-12T09:00:00Z" }
+    },
+    {
+      "status": "delivered",
+      "changedAt": { "$date": "2026-03-17T14:00:00Z" }
+    }
+  ],
+  "shippingAddressSnapshot": {
+    "street": "Example Street 12",
+    "city": "Astana",
+    "postalCode": "010000",
+    "country": "Kazakhstan"
+  },
+  "paymentMethod": "card",
+  "currency": "USD",
+  "subtotal": { "$numberDecimal": "97.98" },
+  "shippingFee": { "$numberDecimal": "4.99" },
+  "total": { "$numberDecimal": "102.97" },
+  "createdAt": { "$date": "2026-03-10T10:00:00Z" }
+}

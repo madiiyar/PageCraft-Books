@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1640" height="1200" viewBox="0 0 1640 1200"><defs><marker id="arrow" markerWidth="11" markerHeight="9" refX="9" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L10 4.5 L0 9 z" fill="#527BA3"/></marker></defs><rect width="1640" height="1200" fill="white"/>
+<text x="50" y="49.36" font-family="Arial, DejaVu Sans, sans-serif" font-size="29" font-weight="700" fill="#173454" text-anchor="start">PageCraft Books — MongoDB Collection Relationship Diagram (CRD)</text>
+<text x="50" y="77.44" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#52677C" text-anchor="start">Assignment 3  •  Topic #1  •  Five collections, embedded documents and ObjectId references</text>
+<rect x="50" y="103" width="360" height="178" rx="11" fill="#FFFFFF" stroke="#A9B9C9" stroke-width="1.5"/>
+<rect x="50" y="103" width="360" height="43" rx="7" fill="#173454" stroke="#173454" stroke-width="1.5"/>
+<text x="64" y="132" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start">authors</text>
+<text x="63" y="173" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#172B40" text-anchor="start">_id: ObjectId</text>
+<text x="63" y="196" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">fullName, bio, country, birthYear</text>
+<text x="63" y="219" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">genres[] (1–8), website</text>
+<text x="63" y="242" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">bookCount (computed), createdAt</text>
+<rect x="50" y="350" width="360" height="650" rx="11" fill="#FFFFFF" stroke="#A9B9C9" stroke-width="1.5"/>
+<rect x="50" y="350" width="360" height="43" rx="7" fill="#173454" stroke="#173454" stroke-width="1.5"/>
+<text x="64" y="379" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start">books</text>
+<text x="63" y="420" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#172B40" text-anchor="start">_id: ObjectId</text>
+<text x="63" y="443" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">isbn, title, description</text>
+<text x="63" y="466" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">genres[] (1–5), format, language</text>
+<text x="63" y="489" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">price: Decimal128, currency, stockQty</text>
+<text x="63" y="512" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">pages, publisher, publishedDate</text>
+<text x="63" y="535" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">createdAt, updatedAt</text>
+<rect x="62" y="550" width="336" height="79" rx="7" fill="#EDF7EF" stroke="#6FA67F" stroke-width="1.5"/>
+<text x="73" y="572" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#245F39" text-anchor="start">authors[]  •  1–4</text>
+<text x="73" y="597" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">authorId → authors._id</text>
+<text x="73" y="618" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">fullName (copied)</text>
+<rect x="62" y="639" width="336" height="58" rx="7" fill="#F1EDFB" stroke="#9A83C4" stroke-width="1.5"/>
+<text x="73" y="661" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#59488A" text-anchor="start">ratingSummary  •  computed</text>
+<text x="73" y="686" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">avg, count, sum</text>
+<rect x="62" y="707" width="336" height="121" rx="7" fill="#EDF7EF" stroke="#6FA67F" stroke-width="1.5"/>
+<text x="73" y="729" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#245F39" text-anchor="start">recentReviews[]  •  0–5 newest</text>
+<text x="73" y="754" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">reviewId → reviews._id</text>
+<text x="73" y="775" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">customerId → customers._id</text>
+<text x="73" y="796" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">customerName, rating, title, body</text>
+<text x="73" y="817" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">verifiedPurchase, createdAt</text>
+<rect x="640" y="107" width="360" height="352" rx="11" fill="#FFFFFF" stroke="#A9B9C9" stroke-width="1.5"/>
+<rect x="640" y="107" width="360" height="43" rx="7" fill="#173454" stroke="#173454" stroke-width="1.5"/>
+<text x="654" y="136" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start">reviews</text>
+<text x="653" y="177" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#172B40" text-anchor="start">_id: ObjectId</text>
+<text x="653" y="200" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">bookId → books._id</text>
+<text x="653" y="223" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">customerId → customers._id</text>
+<text x="653" y="246" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">rating: Int32 (1–5), title, body</text>
+<text x="653" y="269" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">verifiedPurchase: Boolean</text>
+<text x="653" y="292" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">helpfulVotes: Int32</text>
+<text x="653" y="315" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">createdAt: Date</text>
+<text x="653" y="338" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">Full review history (source of truth)</text>
+<rect x="1230" y="350" width="360" height="515" rx="11" fill="#FFFFFF" stroke="#A9B9C9" stroke-width="1.5"/>
+<rect x="1230" y="350" width="360" height="43" rx="7" fill="#173454" stroke="#173454" stroke-width="1.5"/>
+<text x="1244" y="379" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start">customers</text>
+<text x="1243" y="420" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#172B40" text-anchor="start">_id: ObjectId</text>
+<text x="1243" y="443" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">fullName, email, phone</text>
+<text x="1243" y="466" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">loyaltyTier, createdAt</text>
+<rect x="1242" y="481" width="336" height="79" rx="7" fill="#EDF7EF" stroke="#6FA67F" stroke-width="1.5"/>
+<text x="1253" y="503" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#245F39" text-anchor="start">addresses[]  •  1–5</text>
+<text x="1253" y="528" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">addressId, label, street, city</text>
+<text x="1253" y="549" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">postalCode, country, isDefault</text>
+<rect x="1242" y="570" width="336" height="58" rx="7" fill="#EAF3FC" stroke="#72A3CF" stroke-width="1.5"/>
+<text x="1253" y="592" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#235E95" text-anchor="start">wishlist[]  •  0–50 unique IDs</text>
+<text x="1253" y="617" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">ObjectId → books._id</text>
+<rect x="640" y="620" width="360" height="490" rx="11" fill="#FFFFFF" stroke="#A9B9C9" stroke-width="1.5"/>
+<rect x="640" y="620" width="360" height="43" rx="7" fill="#173454" stroke="#173454" stroke-width="1.5"/>
+<text x="654" y="649" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="start">orders</text>
+<text x="653" y="690" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#172B40" text-anchor="start">_id: ObjectId</text>
+<text x="653" y="713" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">orderNumber, customerId, status</text>
+<text x="653" y="736" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">paymentMethod, currency, createdAt</text>
+<text x="653" y="759" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#172B40" text-anchor="start">subtotal, shippingFee, total (Decimal128)</text>
+<rect x="652" y="774" width="336" height="100" rx="7" fill="#FFF4E2" stroke="#D4A154" stroke-width="1.5"/>
+<text x="663" y="796" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#8B5A14" text-anchor="start">items[]  •  1–6 distinct books</text>
+<text x="663" y="821" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">itemId, bookId → books._id</text>
+<text x="663" y="842" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">titleSnapshot, isbnSnapshot</text>
+<text x="663" y="863" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">quantity (1–20), unitPrice</text>
+<rect x="652" y="884" width="336" height="58" rx="7" fill="#FFF4E2" stroke="#D4A154" stroke-width="1.5"/>
+<text x="663" y="906" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#8B5A14" text-anchor="start">shippingAddressSnapshot</text>
+<text x="663" y="931" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">street, city, postalCode, country</text>
+<rect x="652" y="952" width="336" height="58" rx="7" fill="#EDF7EF" stroke="#6FA67F" stroke-width="1.5"/>
+<text x="663" y="974" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="700" fill="#245F39" text-anchor="start">statusHistory[]  •  1–6 events</text>
+<text x="663" y="999" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">status, changedAt</text>
+<path d="M230 350 L230 281" stroke="#527BA3" stroke-width="2.2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrow)"/>
+<text x="243" y="310.76" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#527BA3" text-anchor="start">authors.authorId</text>
+<text x="243" y="328.92" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#52677C" text-anchor="start">M:N · 1–4 authors/book; 1–40 books/author</text>
+<path d="M640 390 L410 390" stroke="#527BA3" stroke-width="2.2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrow)"/>
+<text x="525.0" y="368.26" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#527BA3" text-anchor="middle">bookId → _id</text>
+<text x="525.0" y="383.92" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#52677C" text-anchor="middle">N:1 · 0–2,000+ per book</text>
+<path d="M410 442 L640 442" stroke="#527BA3" stroke-width="2.2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrow)"/>
+<text x="525.0" y="420.26" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#527BA3" text-anchor="middle">recentReviews.reviewId</text>
+<text x="525.0" y="435.92" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#52677C" text-anchor="middle">0–5 cached/book · 1 source/card</text>
+<path d="M1000 390 L1230 390" stroke="#527BA3" stroke-width="2.2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrow)"/>
+<text x="1115.0" y="368.26" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#527BA3" text-anchor="middle">customerId → _id</text>
+<text x="1115.0" y="383.92" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#52677C" text-anchor="middle">N:1 · 0–200+ per customer</text>
+<path d="M1230 515 L410 515" stroke="#527BA3" stroke-width="2.2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrow)"/>
+<text x="820.0" y="493.26" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#527BA3" text-anchor="middle">wishlist[] → books._id</text>
+<text x="820.0" y="508.92" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#52677C" text-anchor="middle">M:N · 0–50 books/customer; 0–30,000+ customers/book</text>
+<path d="M410 576 L1230 576" stroke="#527BA3" stroke-width="2.2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrow)"/>
+<text x="820.0" y="554.26" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#527BA3" text-anchor="middle">recentReviews.customerId → customers._id</text>
+<text x="820.0" y="569.92" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#52677C" text-anchor="middle">N:1 per cached card; at most 5 cards per book</text>
+<path d="M640 764 L410 764" stroke="#527BA3" stroke-width="2.2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrow)"/>
+<text x="525.0" y="742.26" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#527BA3" text-anchor="middle">items.bookId → _id</text>
+<text x="525.0" y="757.92" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#52677C" text-anchor="middle">N:1 · 0–50,000+ items/book</text>
+<path d="M1000 764 L1230 764" stroke="#527BA3" stroke-width="2.2" stroke-dasharray="7 5" fill="none" marker-end="url(#arrow)"/>
+<text x="1115.0" y="742.26" font-family="Arial, DejaVu Sans, sans-serif" font-size="14" font-weight="700" fill="#527BA3" text-anchor="middle">customerId → _id</text>
+<text x="1115.0" y="757.92" font-family="Arial, DejaVu Sans, sans-serif" font-size="13" font-weight="400" fill="#52677C" text-anchor="middle">N:1 · 0–100+ per customer</text>
+<rect x="50" y="1131" width="1540" height="52" rx="7" fill="#F8FAFC" stroke="#C2CEDB" stroke-width="1.5"/>
+<rect x="66" y="1147" width="22" height="20" rx="4" fill="#EDF7EF" stroke="#6FA67F" stroke-width="1.5"/>
+<text x="96" y="1162.1" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">Embedded documents</text>
+<rect x="316" y="1147" width="22" height="20" rx="4" fill="#FFF4E2" stroke="#D4A154" stroke-width="1.5"/>
+<text x="346" y="1162.1" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">Historical snapshots</text>
+<rect x="566" y="1147" width="22" height="20" rx="4" fill="#F1EDFB" stroke="#9A83C4" stroke-width="1.5"/>
+<text x="596" y="1162.1" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">Computed values</text>
+<rect x="786" y="1147" width="22" height="20" rx="4" fill="#EAF3FC" stroke="#72A3CF" stroke-width="1.5"/>
+<text x="816" y="1162.1" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">Bounded ID array</text>
+<line x1="1016" y1="1157" x2="1072" y2="1157" stroke="#527BA3" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#arrow)"/>
+<text x="1083" y="1162.1" font-family="Arial, DejaVu Sans, sans-serif" font-size="15" font-weight="400" fill="#172B40" text-anchor="start">ObjectId reference (arrow → target collection)</text>
+</svg>

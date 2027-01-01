@@ -1,0 +1,44 @@
+{
+  "_id": { "$oid": "67b000020000000000000201" },
+  "isbn": "978-1449373320",
+  "title": "Designing Data-Intensive Applications",
+  "description": "A comprehensive guide to the fundamental principles behind reliable, scalable, and maintainable data systems, covering storage engines, replication, partitioning, transactions, and stream processing.",
+  "genres": [
+    "Distributed Systems",
+    "Databases",
+    "Software Engineering"
+  ],
+  "format": "paperback",
+  "price": { "$numberDecimal": "48.99" },
+  "currency": "USD",
+  "stockQty": 142,
+  "publisher": "O'Reilly Media",
+  "publishedDate": { "$date": "2017-03-16T00:00:00Z" },
+  "pages": 616,
+  "language": "en",
+  "authors": [
+    {
+      "authorId": { "$oid": "67b000010000000000000101" },
+      "fullName": "Martin Kleppmann"
+    }
+  ],
+    "ratingSummary": {
+    "avg": 5.0,
+    "count": 1,
+    "sum": 5
+  },
+  "recentReviews": [
+    {
+      "reviewId": { "$oid": "67b000050000000000000501" },
+      "customerId": { "$oid": "67b000030000000000000301" },
+      "customerName": "Aigerim Nurlan",
+      "rating": 5,
+      "title": "Essential reference for backend engineers",
+      "body": "The chapters on replication, partitioning, and consensus explain complex trade-offs with rare clarity. Worth reading cover to cover.",
+      "verifiedPurchase": true,
+      "createdAt": { "$date": "2026-03-18T14:22:10Z" }
+    }
+  ],
+  "createdAt": { "$date": "2024-03-10T09:15:00Z" },
+  "updatedAt": { "$date": "2026-03-18T14:22:11Z" }
+}

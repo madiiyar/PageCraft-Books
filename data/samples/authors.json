@@ -1,0 +1,15 @@
+{
+  "_id": { "$oid": "67b000010000000000000101" },
+  "fullName": "Martin Kleppmann",
+  "bio": "Researcher in distributed systems and local-first software at TU Munich, formerly a software engineer at LinkedIn and co-founder of Rapportive.",
+  "country": "Germany",
+  "birthYear": 1983,
+  "genres": [
+    "Distributed Systems",
+    "Software Engineering",
+    "Databases"
+  ],
+  "website": "https://martin.kleppmann.com",
+  "bookCount": 1,
+  "createdAt": { "$date": "2024-03-10T09:00:00Z" }
+}

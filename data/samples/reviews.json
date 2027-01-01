@@ -1,0 +1,11 @@
+{
+  "_id": { "$oid": "67b000050000000000000501" },
+  "bookId": { "$oid": "67b000020000000000000201" },
+  "customerId": { "$oid": "67b000030000000000000301" },
+  "rating": { "$numberInt": "5" },
+  "title": "Essential reference for backend engineers",
+  "body": "The chapters on replication, partitioning, and consensus explain complex trade-offs with rare clarity. Worth reading cover to cover.",
+  "verifiedPurchase": true,
+  "helpfulVotes": { "$numberInt": "0" },
+  "createdAt": { "$date": "2026-03-18T14:22:10Z" }
+}

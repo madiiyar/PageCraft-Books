@@ -1,0 +1,55 @@
+<mxfile host="app.diagrams.net" modified="2026-03-20T12:00:00.000Z" agent="draw.io" version="24.7.17">
+  <diagram id="erd-pagecraft" name="Conceptual ERD">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1140" pageHeight="755" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="author" value="&lt;b&gt;Author&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK author_id&lt;/b&gt;&lt;br/&gt;full_name&lt;br/&gt;bio&lt;br/&gt;country, birth_year&lt;br/&gt;genres&lt;br/&gt;website, created_at" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#ffffff;strokeColor=#1e3a5f;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="230" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="book" value="&lt;b&gt;Book&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK book_id&lt;/b&gt;&lt;br/&gt;isbn (unique), title&lt;br/&gt;description, genres&lt;br/&gt;format, language, pages&lt;br/&gt;price, currency, stock_qty&lt;br/&gt;publisher, published_date" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#ffffff;strokeColor=#1e3a5f;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="420" y="45" width="260" height="205" as="geometry"/>
+        </mxCell>
+        <mxCell id="review" value="&lt;b&gt;Review&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK review_id&lt;/b&gt;&lt;br/&gt;rating (1-5)&lt;br/&gt;title, body&lt;br/&gt;verified_purchase&lt;br/&gt;helpful_votes&lt;br/&gt;created_at" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#ffffff;strokeColor=#1e3a5f;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="850" y="55" width="245" height="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="orderitem" value="&lt;b&gt;OrderItem&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK order_item_id&lt;/b&gt;&lt;br/&gt;quantity (1-20)&lt;br/&gt;unit_price (at purchase)&lt;br/&gt;title_snapshot&lt;br/&gt;isbn_snapshot" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="40" y="400" width="230" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="order" value="&lt;b&gt;Order&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK order_id&lt;/b&gt;&lt;br/&gt;order_number (unique)&lt;br/&gt;status, status_history&lt;br/&gt;shipping_address_snapshot&lt;br/&gt;payment_method, currency&lt;br/&gt;subtotal, shipping_fee, total&lt;br/&gt;created_at" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#ffffff;strokeColor=#1e3a5f;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="420" y="380" width="260" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="customer" value="&lt;b&gt;Customer&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK customer_id&lt;/b&gt;&lt;br/&gt;full_name&lt;br/&gt;email (unique), phone&lt;br/&gt;loyalty_tier&lt;br/&gt;created_at" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#ffffff;strokeColor=#1e3a5f;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="850" y="355" width="245" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="address" value="&lt;b&gt;ShippingAddress&lt;/b&gt;&lt;hr/&gt;&lt;b&gt;PK address_id&lt;/b&gt;&lt;br/&gt;label (Home/Office)&lt;br/&gt;street, city, postal_code&lt;br/&gt;country, is_default" style="rounded=1;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=10;spacingTop=6;fillColor=#f8fafc;strokeColor=#334155;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="850" y="580" width="245" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="writes (M:N)&#xa;1-4 authors : 1-40 books" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#334155;" edge="1" parent="1" source="author" target="book">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="receives (1:N)&#xa;1 : 0-2,000+" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#334155;" edge="1" parent="1" source="book" target="review">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="authors (1:N)&#xa;1 : 0-200+" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#334155;" edge="1" parent="1" source="customer" target="review">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="saves (1:N)&#xa;1 : 1-5" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#334155;" edge="1" parent="1" source="customer" target="address">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="places (1:N)&#xa;1 : 0-100+" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#334155;" edge="1" parent="1" source="customer" target="order">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="contains (1:N)&#xa;1 : 1-6" style="endArrow=none;html=1;strokeWidth=2;strokeColor=#334155;" edge="1" parent="1" source="order" target="orderitem">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="purchased as (1:N)&#xa;1 : 0-50,000+" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;html=1;strokeWidth=2;strokeColor=#334155;" edge="1" parent="1" source="book" target="orderitem">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="wishlists (M:N)&#xa;0-50 : 0-30,000+" style="edgeStyle=orthogonalEdgeStyle;endArrow=none;dashed=1;html=1;strokeWidth=2;strokeColor=#0284c7;" edge="1" parent="1" source="book" target="customer">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
