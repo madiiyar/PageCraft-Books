@@ -3,9 +3,11 @@
  * PageCraft Books — Reproducible Midterm Data Importer
  *
  * Imports the generated Canonical Extended JSON v2 NDJSON files into MongoDB
- * using `mongoimport` WITHOUT dropping collections (so strict `$jsonSchema`
- * validators and unique indexes configured by `schema/create_collections.js`
- * remain active and actively validate every single imported document).
+ * WITHOUT dropping collections (so strict `$jsonSchema` validators and unique
+ * indexes configured by `schema/create_collections.js` remain active and
+ * actively validate every single imported document):
+ *   - `authors` (120 docs) -> imported via `db.authors.insertMany()` (`data/import_authors_insertmany.js`)
+ *   - `books`, `customers`, `orders`, `reviews` (5,900 docs) -> imported via `mongoimport`
  *
  * Configuration priority:
  *   1. CLI flags: --uri <MONGODB_URI> --db <MONGODB_DB>
@@ -76,18 +78,25 @@ function redactUri(uri) {
   return uri.replace(/(mongodb(?:\+srv)?:\/\/[^:]+:)([^@]+)(@)/i, "$1***$3");
 }
 
-function run(cmd, args, label) {
+function run(cmd, args, label, extraEnv = {}) {
   console.log(`\n==> ${label}`);
-  execFileSync(cmd, args, { stdio: "inherit", cwd: REPO_ROOT });
+  execFileSync(cmd, args, {
+    stdio: "inherit",
+    cwd: REPO_ROOT,
+    env: { ...process.env, ...extraEnv }
+  });
 }
 
 function main() {
   const opts = parseArgs(process.argv);
-  const collections = ["authors", "books", "customers", "orders", "reviews"];
+  const insertManyCollection = "authors";
+  const mongoimportCollections = ["books", "customers", "orders", "reviews"];
+  const allCollections = [insertManyCollection, ...mongoimportCollections];
 
   console.log("PageCraft Books — Midterm Data Importer");
   console.log(`  Target URI: ${redactUri(opts.uri)}`);
   console.log(`  Database:   ${opts.db}`);
+  console.log(`  Strategy:   insertMany (${insertManyCollection}) + mongoimport (${mongoimportCollections.join(", ")})`);
 
   // 1. Generate deterministic dataset unless skipped
   if (!opts.skipGenerate) {
@@ -96,7 +105,7 @@ function main() {
     run(process.execPath, genArgs, "Generating deterministic Extended JSON v2 dataset");
   }
 
-  for (const col of collections) {
+  for (const col of allCollections) {
     const file = path.join(opts.inDir, `${col}.ndjson`);
     if (!fs.existsSync(file)) {
       throw new Error(`Missing generated data file: ${file}. Run without --skip-generate first.`);
@@ -122,8 +131,20 @@ function main() {
     );
   }
 
-  // 4. Import collections in dependency order using mongoimport
-  for (const col of collections) {
+  // 4a. Import `authors` via mongosh insertMany() (preserving strict BSON types via EJSON)
+  const authorsFile = path.join(opts.inDir, `${insertManyCollection}.ndjson`);
+  run(
+    "mongosh",
+    [opts.uri, "--quiet", "--file", path.join("data", "import_authors_insertmany.js")],
+    `Importing ${insertManyCollection} via insertMany() from ${path.relative(REPO_ROOT, authorsFile)}`,
+    {
+      MONGODB_DB: opts.db,
+      AUTHORS_NDJSON: authorsFile
+    }
+  );
+
+  // 4b. Import remaining 4 collections in dependency order using mongoimport
+  for (const col of mongoimportCollections) {
     const file = path.join(opts.inDir, `${col}.ndjson`);
     run(
       "mongoimport",
@@ -134,7 +155,7 @@ function main() {
         "--file", file,
         "--type", "json"
       ],
-      `Importing ${col} from ${path.relative(REPO_ROOT, file)}`
+      `Importing ${col} via mongoimport from ${path.relative(REPO_ROOT, file)}`
     );
   }
 
