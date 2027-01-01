@@ -8,7 +8,7 @@ Advanced Databases (NoSQL) — SE-2532, Topic #1: Online bookstore.
 
 ## Assignment 3 — document data model
 The design covers a physical-book catalog, customers, orders, and verified reviews.
-- [Consolidated report (PDF)](docs/a3/A3_Kamza_Asset_SE-2532.pdf)
+- [Consolidated report (PDF)](docs/a3/A3_Kamza_Asset_Akylbek_Madiyar_Kabdilmalik_Amir_SE-2532.pdf)
 - [Editable report](docs/a3/report.md)
 - [Conceptual ERD](docs/a3/erd.png) ([draw.io source](docs/a3/erd.drawio))
 - [MongoDB CRD](docs/a3/crd.png) ([draw.io source](docs/a3/crd.drawio))
