@@ -1,0 +1,92 @@
+[
+  {
+    "_id": {
+      "$oid": "67b0000500000000000006aa"
+    },
+    "rating": {
+      "$numberInt": "3"
+    },
+    "title": "Decent overview, somewhat uneven",
+    "verifiedPurchase": true,
+    "helpfulVotes": {
+      "$numberInt": "64"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1749036563121"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "67b0000500000000000005cd"
+    },
+    "rating": {
+      "$numberInt": "5"
+    },
+    "title": "Instant reference on my desk",
+    "verifiedPurchase": true,
+    "helpfulVotes": {
+      "$numberInt": "64"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1745927924653"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "67b000050000000000000644"
+    },
+    "rating": {
+      "$numberInt": "3"
+    },
+    "title": "Useful but not exhaustive",
+    "verifiedPurchase": true,
+    "helpfulVotes": {
+      "$numberInt": "41"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1765102445974"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "67b000050000000000000900"
+    },
+    "rating": {
+      "$numberInt": "5"
+    },
+    "title": "Worth every page",
+    "verifiedPurchase": true,
+    "helpfulVotes": {
+      "$numberInt": "23"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1721868066229"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "67b000050000000000000647"
+    },
+    "rating": {
+      "$numberInt": "5"
+    },
+    "title": "Worth every page",
+    "verifiedPurchase": true,
+    "helpfulVotes": {
+      "$numberInt": "20"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1733891140939"
+      }
+    }
+  }
+]

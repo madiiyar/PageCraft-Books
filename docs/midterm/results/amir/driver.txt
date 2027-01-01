@@ -1,0 +1,27 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> pagecraft-books-midterm@1.0.0 start
+> node index.js
+
+Op 1 | Book detail: {
+  "_id": "67b000020000000000000201",
+  "title": "Designing Data-Intensive Applications",
+  "stockQty": 140,
+  "authors": [
+    {
+      "authorId": "67b000010000000000000101",
+      "fullName": "Martin J. Kleppmann"
+    }
+  ],
+  "ratingSummary": {
+    "avg": 4.07,
+    "count": 15,
+    "sum": 61
+  }
+}
+Op 10 | Stock after replenishment: {
+  "_id": "67b000020000000000000201",
+  "title": "Designing Data-Intensive Applications",
+  "stockQty": 141,
+  "updatedAt": "2027-01-01T16:15:11.169Z"
+}

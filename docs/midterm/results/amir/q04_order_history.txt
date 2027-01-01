@@ -1,0 +1,68 @@
+[
+  {
+    "_id": {
+      "$oid": "6b37d100583777765e89b03d"
+    },
+    "orderNumber": "PC-6B37D100583777765E89B03D",
+    "items": [
+      {
+        "itemId": {
+          "$oid": "6b37d100583777765e89b03e"
+        },
+        "bookId": {
+          "$oid": "67b000020000000000000201"
+        },
+        "titleSnapshot": "Designing Data-Intensive Applications",
+        "isbnSnapshot": "978-1449373320",
+        "quantity": {
+          "$numberInt": "2"
+        },
+        "unitPrice": {
+          "$numberDecimal": "48.99"
+        }
+      }
+    ],
+    "status": "pending",
+    "total": {
+      "$numberDecimal": "102.97"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1798820096726"
+      }
+    }
+  },
+  {
+    "_id": {
+      "$oid": "67b000040000000000000401"
+    },
+    "orderNumber": "PC-20260310-0001",
+    "items": [
+      {
+        "itemId": {
+          "$oid": "67b000070000000000000701"
+        },
+        "bookId": {
+          "$oid": "67b000020000000000000201"
+        },
+        "titleSnapshot": "Designing Data-Intensive Applications",
+        "isbnSnapshot": "978-1449373320",
+        "quantity": {
+          "$numberInt": "2"
+        },
+        "unitPrice": {
+          "$numberDecimal": "48.99"
+        }
+      }
+    ],
+    "status": "delivered",
+    "total": {
+      "$numberDecimal": "102.97"
+    },
+    "createdAt": {
+      "$date": {
+        "$numberLong": "1773136800000"
+      }
+    }
+  }
+]

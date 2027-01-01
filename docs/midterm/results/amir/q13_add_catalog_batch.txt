@@ -1,0 +1,21 @@
+{
+  "inserted": [
+    {
+      "_id": {
+        "$oid": "6b37d10e69d0e04f8d89b03d"
+      },
+      "isbn": "979-9999999914",
+      "title": "Query Design in Practice"
+    },
+    {
+      "_id": {
+        "$oid": "6b37d10e69d0e04f8d89b03e"
+      },
+      "isbn": "979-9999999921",
+      "title": "Reliable Database Workflows"
+    }
+  ],
+  "authorBookCount": {
+    "$numberInt": "10"
+  }
+}
