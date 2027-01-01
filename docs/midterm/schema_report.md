@@ -77,9 +77,9 @@ The test script is available in schema/test_validation.js.
 
 ## 5. Test Evidence
 
-![Collection setup](results/schema_setup.PNG)
+![Collection setup](results/schema_config.PNG)
 
-![Validation configuration](results/schema_config.PNG)
+![Validation configuration](results/schema_setup.PNG)
 
 ![38 successful tests](results/schema_tests.PNG)
 
@@ -88,7 +88,7 @@ The test script is available in schema/test_validation.js.
 JSON Schema validates document structure and local values.
 Cross-collection references, exact monetary totals,
 status transitions and consistency of computed fields
-are verified by the data generation and application layers.
+must be verified by the data generation and application layers.
 
 ### Rejected Document Example
 
