@@ -2,7 +2,13 @@
   "name": "pagecraft-books-midterm",
   "version": "1.0.0",
   "private": true,
-  "scripts": { "start": "node index.js" },
-  "engines": { "node": ">=20" },
-  "dependencies": { "mongodb": "6.21.0" }
+  "scripts": {
+    "start": "node index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "mongodb": "7.10.1"
+  }
 }
