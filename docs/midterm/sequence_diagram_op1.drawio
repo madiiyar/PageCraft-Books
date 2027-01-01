@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.7.17" agent="PageCraft Sequence Diagram Op1">
+  <diagram id="pagecraft-seq-op1" name="Sequence Diagram Op 1">
+    <mxGraphModel dx="1600" dy="1120" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1120" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="PageCraft Books — Sequence Diagram: Operation 1 (Book Detail Page)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=28;fontColor=#173454;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="16" width="1500" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Midterm • Single-Document MongoDB Lookup (180 req/s peak, &lt;50 ms SLA) + Optional Full Reviews Expansion (Op 5)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#52677C;" vertex="1" parent="1">
+          <mxGeometry x="45" y="54" width="1500" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-client" value="Reader (Web Client)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;size=62;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#FFFFFF;rounded=1;fillColor=#173454;strokeColor=#173454;" vertex="1" parent="1">
+          <mxGeometry x="55" y="112" width="240" height="875" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-api" value="PageCraft API Server" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;size=62;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#FFFFFF;rounded=1;fillColor=#235E95;strokeColor=#235E95;" vertex="1" parent="1">
+          <mxGeometry x="455" y="112" width="240" height="875" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-books" value="MongoDB: books" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;size=62;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#FFFFFF;rounded=1;fillColor=#245F39;strokeColor=#245F39;" vertex="1" parent="1">
+          <mxGeometry x="925" y="112" width="240" height="875" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-reviews" value="MongoDB: reviews (Op 5)" style="shape=umlLifeline;perimeter=lifelinePerimeter;whiteSpace=wrap;html=1;container=1;collapsible=0;recursiveResize=0;outlineConnect=0;size=62;fontFamily=Arial;fontSize=15;fontStyle=1;fontColor=#FFFFFF;rounded=1;fillColor=#59488A;strokeColor=#59488A;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="112" width="240" height="875" as="geometry"/>
+        </mxCell>
+        <mxCell id="f-alt" value="alt [Book found vs. Not found]" style="shape=umlFrame;whiteSpace=wrap;html=1;width=220;height=28;fillColor=none;strokeColor=#173454;strokeWidth=2;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#173454;" vertex="1" parent="1">
+          <mxGeometry x="90" y="435" width="1025" height="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="f-opt" value="opt [User clicks 'Show All Reviews' → Op 5]" style="shape=umlFrame;whiteSpace=wrap;html=1;width=320;height=28;fillColor=#FAF8FE;strokeColor=#59488A;strokeWidth=2;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#59488A;" vertex="1" parent="1">
+          <mxGeometry x="90" y="725" width="1455" height="232" as="geometry"/>
+        </mxCell>
+        <mxCell id="note-idx" value="&lt;b&gt;MongoDB Execution (Zero Joins):&lt;/b&gt;&lt;br/&gt;• Index: default { _id: 1 } (IDHACK)&lt;br/&gt;• Embedded: authors[] (Extended Ref), ratingSummary (Computed), recentReviews[] (Subset ≤ 5)&lt;br/&gt;• authors &amp;amp; reviews NOT queried on initial load" style="shape=note;whiteSpace=wrap;html=1;size=14;fillColor=#FFFBF2;strokeColor=#D4A154;strokeWidth=1.5;align=left;verticalAlign=top;spacingLeft=8;spacingTop=6;fontFamily=Arial;fontSize=12;fontColor=#172B40;" vertex="1" parent="1">
+          <mxGeometry x="1082" y="294" width="465" height="122" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1" value="1. GET /api/books/67b000020000000000000201" style="endArrow=block;endFill=1;html=1;strokeWidth=2;fontFamily=Arial;fontSize=13;fontStyle=1;strokeColor=#173454;fontColor=#173454;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="175" y="228" as="sourcePoint"/><mxPoint x="575" y="228" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="2. Validate &amp; parse ObjectId" style="endArrow=block;endFill=1;html=1;strokeWidth=2;fontFamily=Arial;fontSize=13;fontStyle=1;strokeColor=#173454;fontColor=#173454;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="255" as="sourcePoint"/><mxPoint x="575" y="285" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="3. db.books.findOne({ _id: ObjectId('67b00002...0201') }, projection)" style="endArrow=block;endFill=1;html=1;strokeWidth=2;fontFamily=Arial;fontSize=13;fontStyle=1;strokeColor=#245F39;fontColor=#245F39;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="350" as="sourcePoint"/><mxPoint x="1045" y="350" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m4a" value="4a. Return Book doc (~3.5 KB: metadata, authors[], ratingSummary, recentReviews[0..5])" style="endArrow=open;dashed=1;dashPattern=7 5;html=1;strokeWidth=2;fontFamily=Arial;fontSize=13;strokeColor=#245F39;fontColor=#245F39;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1045" y="506" as="sourcePoint"/><mxPoint x="575" y="506" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m5a" value="5a. HTTP 200 OK — Render Book Detail Page (&lt; 50 ms SLA)" style="endArrow=open;dashed=1;dashPattern=7 5;html=1;strokeWidth=2;fontFamily=Arial;fontSize=13;strokeColor=#245F39;fontColor=#245F39;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="566" as="sourcePoint"/><mxPoint x="175" y="566" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m4b" value="4b. Return null" style="endArrow=open;dashed=1;dashPattern=7 5;html=1;strokeWidth=2;fontFamily=Arial;fontSize=13;strokeColor=#9B2C2C;fontColor=#9B2C2C;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1045" y="646" as="sourcePoint"/><mxPoint x="575" y="646" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m5b" value="5b. HTTP 404 Not Found" style="endArrow=open;dashed=1;dashPattern=7 5;html=1;strokeWidth=2;fontFamily=Arial;fontSize=13;strokeColor=#9B2C2C;fontColor=#9B2C2C;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="686" as="sourcePoint"/><mxPoint x="175" y="686" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="6. GET /api/books/67b00002...0201/reviews?sort=newest&amp;page=1&amp;limit=20" style="endArrow=block;endFill=1;html=1;strokeWidth=2;fontFamily=Arial;fontSize=13;fontStyle=1;strokeColor=#59488A;fontColor=#59488A;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="175" y="798" as="sourcePoint"/><mxPoint x="575" y="798" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="7. db.reviews.find({ bookId }).sort({ createdAt: -1, _id: -1 }).skip(0).limit(20)" style="endArrow=block;endFill=1;html=1;strokeWidth=2;fontFamily=Arial;fontSize=13;fontStyle=1;strokeColor=#59488A;fontColor=#59488A;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="848" as="sourcePoint"/><mxPoint x="1410" y="848" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="8. Return page of Review docs (&lt; 100 ms SLA)" style="endArrow=open;dashed=1;dashPattern=7 5;html=1;strokeWidth=2;fontFamily=Arial;fontSize=13;strokeColor=#59488A;fontColor=#59488A;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="1410" y="896" as="sourcePoint"/><mxPoint x="575" y="896" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="9. HTTP 200 OK — Render paginated reviews" style="endArrow=open;dashed=1;dashPattern=7 5;html=1;strokeWidth=2;fontFamily=Arial;fontSize=13;strokeColor=#59488A;fontColor=#59488A;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry"><mxPoint x="575" y="936" as="sourcePoint"/><mxPoint x="175" y="936" as="targetPoint"/></mxGeometry>
+        </mxCell>
+        <mxCell id="summary" value="&lt;b&gt;MongoDB Query Summary (Op 1):&lt;/b&gt; Initial Book Detail Page requires &lt;b&gt;exactly 1 MongoDB read&lt;/b&gt; (db.books.findOne by _id). The reviews collection is queried only on demand when the user expands all reviews (Op 5)." style="rounded=1;arcSize=8;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#C2CEDB;strokeWidth=1.5;align=left;spacingLeft=16;fontFamily=Arial;fontSize=14;fontColor=#172B40;" vertex="1" parent="1">
+          <mxGeometry x="45" y="1008" width="1510" height="74" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

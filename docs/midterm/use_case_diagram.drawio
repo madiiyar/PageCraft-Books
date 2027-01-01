@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" version="24.7.17" agent="PageCraft Use Case Diagram">
+  <diagram id="pagecraft-use-case" name="Use Case Diagram">
+    <mxGraphModel dx="1600" dy="1080" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1080" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="PageCraft Books — UML Use Case Diagram" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=28;fontColor=#173454;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="45" y="16" width="1500" height="38" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" value="Midterm • Topic #1: Online Bookstore • Derived from Assignment 3 Workload Matrix (Op 1 – Op 11)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontFamily=Arial;fontSize=15;fontColor=#52677C;" vertex="1" parent="1">
+          <mxGeometry x="45" y="54" width="1500" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="sys" value="PageCraft Books Online Bookstore System (MongoDB Atlas — 5 Collections)" style="rounded=1;arcSize=4;whiteSpace=wrap;html=1;fillColor=#FBFDFF;strokeColor=#173454;strokeWidth=2;verticalAlign=top;fontFamily=Arial;fontSize=17;fontStyle=1;fontColor=#173454;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="290" y="96" width="1020" height="868" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-guest" value="Guest / Reader" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#173454;fillColor=#FFFFFF;fontColor=#173454;" vertex="1" parent="1">
+          <mxGeometry x="110" y="220" width="40" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-cust" value="Registered Customer" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#245F39;fillColor=#FFFFFF;fontColor=#245F39;" vertex="1" parent="1">
+          <mxGeometry x="110" y="580" width="40" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-fulfill" value="Fulfillment Staff" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#8B5A14;fillColor=#FFFFFF;fontColor=#8B5A14;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="230" width="40" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-admin" value="Catalog Admin" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#8B5A14;fillColor=#FFFFFF;fontColor=#8B5A14;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="520" width="40" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-mod" value="Content Moderator" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fontFamily=Arial;fontSize=15;fontStyle=1;strokeColor=#59488A;fillColor=#FFFFFF;fontColor=#59488A;" vertex="1" parent="1">
+          <mxGeometry x="1450" y="785" width="40" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc1" value="&lt;b&gt;Op 1: View Book Detail Page&lt;/b&gt;&lt;br/&gt;read • 180/s peak • &amp;lt;50 ms" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FC;strokeColor=#72A3CF;strokeWidth=2;fontFamily=Arial;fontSize=14;fontColor=#172B40;" vertex="1" parent="1">
+          <mxGeometry x="400" y="162" width="350" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc2" value="&lt;b&gt;Op 2: Browse &amp;amp; Filter Catalog&lt;/b&gt;&lt;br/&gt;read • 120/s peak • &amp;lt;80 ms" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FC;strokeColor=#72A3CF;strokeWidth=2;fontFamily=Arial;fontSize=14;fontColor=#172B40;" vertex="1" parent="1">
+          <mxGeometry x="400" y="282" width="350" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc5" value="&lt;b&gt;Op 5: Paginate All Book Reviews&lt;/b&gt;&lt;br/&gt;read • 25/s peak • &amp;lt;100 ms" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FC;strokeColor=#72A3CF;strokeWidth=2;fontFamily=Arial;fontSize=14;fontColor=#172B40;" vertex="1" parent="1">
+          <mxGeometry x="850" y="162" width="350" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc6" value="&lt;b&gt;Op 6: View Author Profile &amp;amp; Books&lt;/b&gt;&lt;br/&gt;read • 20/s peak • &amp;lt;100 ms" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FC;strokeColor=#72A3CF;strokeWidth=2;fontFamily=Arial;fontSize=14;fontColor=#172B40;" vertex="1" parent="1">
+          <mxGeometry x="850" y="282" width="350" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc3" value="&lt;b&gt;Op 3: Place Order &amp;amp; Decrement Stock&lt;/b&gt;&lt;br/&gt;write • 5/s • ACID tx • w:majority" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EDF7EF;strokeColor=#6FA67F;strokeWidth=2;fontFamily=Arial;fontSize=14;fontColor=#172B40;" vertex="1" parent="1">
+          <mxGeometry x="400" y="467" width="350" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc4" value="&lt;b&gt;Op 4: View Customer Order History&lt;/b&gt;&lt;br/&gt;read • 35/s • &amp;lt;100 ms" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EDF7EF;strokeColor=#6FA67F;strokeWidth=2;fontFamily=Arial;fontSize=14;fontColor=#172B40;" vertex="1" parent="1">
+          <mxGeometry x="400" y="587" width="350" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc7" value="&lt;b&gt;Op 7: Submit Book Review&lt;/b&gt;&lt;br/&gt;write • 1/s • ACID tx • refresh cache" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EDF7EF;strokeColor=#6FA67F;strokeWidth=2;fontFamily=Arial;fontSize=14;fontColor=#172B40;" vertex="1" parent="1">
+          <mxGeometry x="850" y="467" width="350" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc9" value="&lt;b&gt;Op 9: Manage Addresses &amp;amp; Wishlist&lt;/b&gt;&lt;br/&gt;write • 3/s • &amp;lt;150 ms" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EDF7EF;strokeColor=#6FA67F;strokeWidth=2;fontFamily=Arial;fontSize=14;fontColor=#172B40;" vertex="1" parent="1">
+          <mxGeometry x="850" y="587" width="350" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc8" value="&lt;b&gt;Op 8: Update Fulfillment Status&lt;/b&gt;&lt;br/&gt;write • 2/s • append statusHistory" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF4E2;strokeColor=#D4A154;strokeWidth=2;fontFamily=Arial;fontSize=14;fontColor=#172B40;" vertex="1" parent="1">
+          <mxGeometry x="332" y="842" width="300" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc10" value="&lt;b&gt;Op 10: Admin Catalog Maintenance&lt;/b&gt;&lt;br/&gt;write • 100/day • books &amp;amp; authors" style="ellipse;whiteSpace=wrap;html=1;fillColor=#FFF4E2;strokeColor=#D4A154;strokeWidth=2;fontFamily=Arial;fontSize=14;fontColor=#172B40;" vertex="1" parent="1">
+          <mxGeometry x="670" y="842" width="300" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc11" value="&lt;b&gt;Op 11: Delete Review &amp;amp; Recalculate&lt;/b&gt;&lt;br/&gt;write • ~10/day • ACID tx • top 5" style="ellipse;whiteSpace=wrap;html=1;fillColor=#F1EDFB;strokeColor=#9A83C4;strokeWidth=2;fontFamily=Arial;fontSize=14;fontColor=#172B40;" vertex="1" parent="1">
+          <mxGeometry x="1008" y="842" width="300" height="92" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="" style="endArrow=none;html=1;strokeColor=#527BA3;strokeWidth=1.8;" edge="1" parent="1" source="a-guest" target="uc1"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e2" value="" style="endArrow=none;html=1;strokeColor=#527BA3;strokeWidth=1.8;" edge="1" parent="1" source="a-guest" target="uc2"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e3" value="" style="endArrow=none;html=1;strokeColor=#527BA3;strokeWidth=1.8;" edge="1" parent="1" source="a-guest" target="uc5"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e4" value="" style="endArrow=none;html=1;strokeColor=#527BA3;strokeWidth=1.8;" edge="1" parent="1" source="a-guest" target="uc6"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e-gen" value="inherits" style="endArrow=block;endFill=0;html=1;strokeColor=#173454;strokeWidth=2;fontFamily=Arial;fontSize=12;" edge="1" parent="1" source="a-cust" target="a-guest"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e5" value="" style="endArrow=none;html=1;strokeColor=#527BA3;strokeWidth=1.8;" edge="1" parent="1" source="a-cust" target="uc3"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e6" value="" style="endArrow=none;html=1;strokeColor=#527BA3;strokeWidth=1.8;" edge="1" parent="1" source="a-cust" target="uc4"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e7" value="" style="endArrow=none;html=1;strokeColor=#527BA3;strokeWidth=1.8;" edge="1" parent="1" source="a-cust" target="uc7"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e8" value="" style="endArrow=none;html=1;strokeColor=#527BA3;strokeWidth=1.8;" edge="1" parent="1" source="a-cust" target="uc9"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e9" value="" style="endArrow=none;html=1;strokeColor=#527BA3;strokeWidth=1.8;" edge="1" parent="1" source="a-cust" target="uc11"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e10" value="" style="endArrow=none;html=1;strokeColor=#8B5A14;strokeWidth=1.8;" edge="1" parent="1" source="a-fulfill" target="uc8"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e11" value="" style="endArrow=none;html=1;strokeColor=#8B5A14;strokeWidth=1.8;" edge="1" parent="1" source="a-admin" target="uc10"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e12" value="" style="endArrow=none;html=1;strokeColor=#59488A;strokeWidth=1.8;" edge="1" parent="1" source="a-mod" target="uc11"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="e-ext" value="«extend»" style="endArrow=open;dashed=1;dashPattern=7 5;html=1;strokeColor=#235E95;strokeWidth=2;fontFamily=Arial;fontSize=13;fontStyle=2;fontColor=#235E95;" edge="1" parent="1" source="uc5" target="uc1"><mxGeometry relative="1" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
