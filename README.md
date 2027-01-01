@@ -2,9 +2,9 @@
 Advanced Databases (NoSQL) — SE-2532, Topic #1: Online bookstore.
 
 ## Team
-- Kamza Asset
-- Madiyar Akylbek
-- Amir Kabdilmalik
+- Kamza Asset — Step 1 (workload), Step 2.1 (ERD), `books` & `authors` schemas
+- Madiyar Akylbek — Step 2.2–2.3 (relationship analysis, CRD), `customers`, `orders` & `reviews` schemas
+- Amir Kabdilmalik — Step 4 (design patterns), Step 5 (queries & evaluation)
 
 ## Assignment 3 — document data model
 The design covers a physical-book catalog, customers, orders, and verified reviews.
